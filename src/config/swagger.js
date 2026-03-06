@@ -40,6 +40,14 @@ const options = {
             content: { type: 'string', example: 'World' },
           },
         },
+        Product: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer', example: 1001 },
+            title: { type: 'string', example: 'Sample product' },
+            price: { type: 'number', example: 29.99 },
+          },
+        },
         CreatePostRequest: {
           type: 'object',
           required: ['title', 'content'],
@@ -58,7 +66,7 @@ const options = {
       },
     },
   },
-  apis: ['./src/app.js', './src/routes/*.js'],
+  apis: ['./src/app.js', './src/routes/**/*.js'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
